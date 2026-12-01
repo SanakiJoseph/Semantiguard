@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "format": "CSV long format",
+  "encoding": "UTF-8",
+  "primary_key": [
+    "trial_id",
+    "sample_id",
+    "source_host"
+  ],
+  "allowed_variants": [
+    "guarded",
+    "vanilla"
+  ],
+  "allowed_statuses": [
+    "FULL",
+    "BUDGET_DECREASED",
+    "STABLE",
+    "ZERO_BALANCE",
+    "POST_GAP_REFILL_OBSERVED",
+    "PACKET_REJECTION_OBSERVED",
+    "READ_ERROR"
+  ],
+  "scientific_scope": "External BMv2 state observation. Observed timestamps are not packet-internal enforcement latency.",
+  "fields": [
+    {
+      "name": "schema_version",
+      "type": "integer",
+      "nullable": false,
+      "description": "Telemetry schema version."
+    },
+    {
+      "name": "trial_id",
+      "type": "string",
+      "nullable": false,
+      "description": "Unique trial identifier supplied by the runner."
+    },
+    {
+      "name": "sample_id",
+      "type": "integer",
+      "nullable": false,
+      "description": "Zero-based polling-cycle identifier. Repeated across watched sources in the same cycle."
+    },
+    {
+      "name": "wallclock_timestamp_utc",
+      "type": "string",
+      "nullable": false,
+      "description": "UTC ISO-8601 time recorded after the sample cycle begins."
+    },
+    {
+      "name": "monotonic_ns",
+      "type": "integer",
+      "nullable": false,
+      "description": "Local monotonic clock value recorded when the row is constructed."
+    },
+    {
+      "name": "elapsed_seconds",
+      "type": "number",
+      "nullable": false,
+      "description": "Seconds since telemetry collection started."
+    },
+    {
+      "name": "requested_poll_interval_seconds",
+      "type": "number",
+      "nullable": false,
+      "description": "Configured target interval between sampling-cycle starts."
+    },
+    {
+      "name": "actual_poll_interval_seconds",
+      "type": "number",
+      "nullable": true,
+      "description": "Observed interval between consecutive sampling-cycle starts; empty for the first sample."
+    },
+    {
+      "name": "cli_roundtrip_seconds",
+      "type": "number",
+      "nullable": false,
+      "description": "Elapsed time for the batched simple_switch_CLI call."
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "nullable": false,
+      "description": "P4 variant: guarded or vanilla."
+    },
+    {
+      "name": "source_host",
+      "type": "string",
+      "nullable": false,
+      "description": "Configured or custom source label."
+    },
+    {
+      "name": "source_role",
+      "type": "string",
+      "nullable": false,
+      "description": "Experimental role of the watched source."
+    },
+    {
+      "name": "source_ip",
+      "type": "string",
+      "nullable": false,
+      "description": "IPv4 address whose source-index state is read."
+    },
+    {
+      "name": "register_index",
+      "type": "integer",
+      "nullable": false,
+      "description": "Index derived using srcAddr & (register_size-1)."
+    },
+    {
+      "name": "expected_refill_rate",
+      "type": "integer",
+      "nullable": true,
+      "description": "Optional trial metadata supplied by the runner; not a switch measurement."
+    },
+    {
+      "name": "budget",
+      "type": "integer",
+      "nullable": true,
+      "description": "Guarded b_curr value; empty for vanilla."
+    },
+    {
+      "name": "previous_budget",
+      "type": "integer",
+      "nullable": true,
+      "description": "Previous successfully parsed budget value."
+    },
+    {
+      "name": "budget_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current budget minus previous successfully parsed budget."
+    },
+    {
+      "name": "last_admitted_timestamp",
+      "type": "integer",
+      "nullable": true,
+      "description": "Guarded t_last value; empty for vanilla."
+    },
+    {
+      "name": "previous_last_admitted_timestamp",
+      "type": "integer",
+      "nullable": true,
+      "description": "Previous successfully parsed t_last value."
+    },
+    {
+      "name": "refill_rate",
+      "type": "integer",
+      "nullable": true,
+      "description": "Guarded r_rate value read from the switch."
+    },
+    {
+      "name": "initialization_flag",
+      "type": "integer",
+      "nullable": true,
+      "description": "Guarded initialized value read from the switch."
+    },
+    {
+      "name": "ipv4_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "All parsed IPv4 packets observed at the source index."
+    },
+    {
+      "name": "salr_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Protocol-253 packets observed at the source index."
+    },
+    {
+      "name": "tcp_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Ordinary IPv4 packets with protocol 6 observed at the source index."
+    },
+    {
+      "name": "udp_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Ordinary IPv4 packets with protocol 17 observed at the source index."
+    },
+    {
+      "name": "icmp_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Ordinary IPv4 packets with protocol 1 observed at the source index."
+    },
+    {
+      "name": "admitted_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Routed IPv4 packets admitted by the selected P4 variant."
+    },
+    {
+      "name": "dropped_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "IPv4 packets dropped by budget enforcement or route miss."
+    },
+    {
+      "name": "standard_admitted_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Admitted non-SALR IPv4 packets."
+    },
+    {
+      "name": "salr_admitted_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Admitted protocol-253 packets."
+    },
+    {
+      "name": "salr_dropped_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "Protocol-253 packets rejected by guarded budget enforcement."
+    },
+    {
+      "name": "route_miss_packets",
+      "type": "integer",
+      "nullable": true,
+      "description": "IPv4 packets dropped because the forwarding table did not match."
+    },
+    {
+      "name": "ipv4_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current ipv4_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "salr_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current salr_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "tcp_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current tcp_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "udp_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current udp_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "icmp_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current icmp_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "admitted_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current admitted_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "dropped_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current dropped_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "standard_admitted_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current standard_admitted_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "salr_admitted_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current salr_admitted_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "salr_dropped_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current salr_dropped_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "route_miss_packets_delta",
+      "type": "integer",
+      "nullable": true,
+      "description": "Current route_miss_packets minus its previous successfully parsed value."
+    },
+    {
+      "name": "counter_reset_detected",
+      "type": "boolean",
+      "nullable": false,
+      "description": "True when any cumulative counter decreases relative to the previous successful read."
+    },
+    {
+      "name": "sample_status",
+      "type": "string",
+      "nullable": false,
+      "description": "Primary interpretation label for the source row."
+    },
+    {
+      "name": "event_flags",
+      "type": "string",
+      "nullable": true,
+      "description": "Semicolon-separated non-exclusive observations."
+    },
+    {
+      "name": "read_success",
+      "type": "boolean",
+      "nullable": false,
+      "description": "True only when every required runtime field for the variant and source was parsed."
+    },
+    {
+      "name": "missing_fields",
+      "type": "string",
+      "nullable": true,
+      "description": "Semicolon-separated required logical fields that were not parsed."
+    },
+    {
+      "name": "error_message",
+      "type": "string",
+      "nullable": true,
+      "description": "CLI or parsing error text, empty when none."
+    }
+  ]
+}

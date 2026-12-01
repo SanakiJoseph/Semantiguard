@@ -1,0 +1,42 @@
+schema_version: 1
+analysis_version: 2.1.0-phase9
+paths:
+  trials_directory: results/phase9/trials
+  processed_directory: results/phase9/analysis/production/processed
+  tables_directory: results/phase9/analysis/production/tables
+  figures_directory: results/phase9/analysis/production/figures
+  reports_directory: results/phase9/analysis/production/analysis_reports
+  validated_manifest_csv: results/phase9/analysis/production/processed/validated_trial_manifest.csv
+validation:
+  require_complete_marker: true
+  require_nonempty_pcaps_when_enabled: true
+  telemetry_minimum_success_rate: 1.0
+  maximum_generator_counter_difference_packets: 0
+  allow_missing_tshark_counts: false
+  accepted_statuses: [VALID, VALID_WITH_WARNING]
+model:
+  budget_cap: 100000
+  salr_base_cost: 1000
+  ordinary_ipv4_cost: 50
+  ipv4_options_cost: 500
+  timestamp_ticks_per_second: 1000000
+  timestamp_unit_note: "BMv2 ingress timestamps and Linux interface-PCAP timestamps use microsecond-scale but distinct observation points."
+  primary_semantics: canonical
+  diagnostic_semantics: [implemented_phase2]
+  canonical_timestamp_update: every_processed_packet
+  implemented_phase2_timestamp_update: admitted_packets_only
+  budget_clock_tolerance_microseconds: 1000
+statistics:
+  bootstrap_iterations: 5000
+  bootstrap_seed: 20260805
+  confidence_level: 0.95
+  minimum_repetitions_for_bootstrap: 5
+figures:
+  dpi: 300
+  formats: [png, pdf]
+  use_validated_trials_only: true
+  title_prefix: "SemantiGuard Phase 9"
+scientific_scope:
+  declared_cost: "Experimental packet-declared cost class; not measured ALU occupancy."
+  telemetry: "Externally polled BMv2 state; not packet-internal enforcement latency."
+  performance: "End-to-end EC2/Mininet/BMv2 virtual-path performance; not ASIC line-rate performance."

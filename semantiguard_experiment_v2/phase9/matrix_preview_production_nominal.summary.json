@@ -1,0 +1,17 @@
+{
+  "calibration_source": "nominal_preview",
+  "config_sha256": "ecc60fc8c8af0915c8f6e599d3016d5f9594efb6852792ec678ed3d26ac3b3bb",
+  "matrix": "phase9/matrix_preview_production_nominal.csv",
+  "matrix_sha256": "634d034c9a2e9865b8a8eda929b1e8781e954fc4cd7fd434fa2c08305b592d31",
+  "schema_version": 1,
+  "stage": "production",
+  "suite_counts": {
+    "baselines": 60,
+    "cost_sweep": 57,
+    "dynamic_refill": 120,
+    "mixed": 90,
+    "pulse_recovery": 15,
+    "threshold": 40
+  },
+  "trials": 382
+}

@@ -1,0 +1,22 @@
+Panel,R,Refill condition or contrast,n,Estimate,95% CI,Holm-adjusted p
+Condition,20,High,10,0.00%,0.00 to 0.00,
+Condition,20,Low,10,50.39%,50.16 to 50.51,
+Condition,20,Near,10,1.21%,0.90 to 1.44,
+Condition,20,Zero,10,99.92%,99.92 to 99.92,
+Condition,50,High,10,0.00%,0.00 to 0.00,
+Condition,50,Low,10,49.91%,49.86 to 50.00,
+Condition,50,Near,10,0.69%,0.42 to 0.80,
+Condition,50,Zero,10,99.98%,99.98 to 99.98,
+Condition,80,High,10,0.00%,0.00 to 0.01,
+Condition,80,Low,10,52.53%,52.36 to 52.61,
+Condition,80,Near,10,8.12%,7.32 to 8.68,
+Condition,80,Zero,10,99.98%,99.98 to 99.98,
+Planned contrast,20,High minus Zero,10,-99.92,-99.92 to -99.92,.018
+Planned contrast,20,Low minus Zero,10,-49.53,-49.76 to -49.41,.018
+Planned contrast,20,Near minus Zero,10,-98.71,-99.02 to -98.47,.018
+Planned contrast,50,High minus Zero,10,-99.98,-99.98 to -99.98,.018
+Planned contrast,50,Low minus Zero,10,-50.07,-50.12 to -49.98,.018
+Planned contrast,50,Near minus Zero,10,-99.29,-99.56 to -99.18,.018
+Planned contrast,80,High minus Zero,10,-99.98,-99.98 to -99.97,.018
+Planned contrast,80,Low minus Zero,10,-47.45,-47.62 to -47.37,.018
+Planned contrast,80,Near minus Zero,10,-91.86,-92.66 to -91.30,.018

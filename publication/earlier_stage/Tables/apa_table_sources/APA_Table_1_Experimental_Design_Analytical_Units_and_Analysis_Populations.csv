@@ -1,0 +1,7 @@
+Suite,Trials,Design structure,Primary outcome,Inferential unit
+Cost sweep,57,19 R levels; 3 trials per level,Declared packet cost,Trial
+Threshold,40,8 R levels; 5 repetition blocks,SALR admission percentage,Trial; repetition used as block
+Benign baselines,60,30 guarded-versus-vanilla paired blocks,Legitimate drop percentage,Traffic-by-repetition pair
+Dynamic refill,120,12 R-by-refill cells; 10 repetition blocks,SALR drop percentage,Trial; repetition used as block
+Pulse recovery,15,3 gap levels; 5 trials per gap; 135 burst windows,Median post-gap admission percentage,Trial after within-trial burst summarization
+Mixed workload,90,30 shared-reference groups; 60 guarded comparisons,TCP throughput retention,Comparison clustered by pair_id

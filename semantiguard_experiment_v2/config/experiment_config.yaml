@@ -1,0 +1,226 @@
+schema_version: 1
+project:
+  name: SemantiGuard
+  experiment_version: 2.0.0-phase8
+  paradigm: per-source-index token-bucket enforcement over a packet-declared processing-cost
+    class
+paths:
+  guarded_p4_source: p4/main_guarded.p4
+  vanilla_p4_source: p4/main_vanilla.p4
+  guarded_bmv2_json: build/main_guarded.json
+  vanilla_bmv2_json: build/main_vanilla.json
+  forwarding_rules: config/forwarding_rules.txt
+  results_directory: results
+  switch_log: results/runtime/s1.log
+  salr_generator: traffic/salr_attack.py
+  legitimate_generator: traffic/legitimate_traffic.py
+  traffic_profiles: traffic/traffic_profiles.yaml
+  traffic_log_directory: results/traffic_logs
+  analyzer: monitoring/analyzer.py
+  telemetry_schema: monitoring/telemetry_schema.json
+  counter_map: monitoring/counter_map.json
+  telemetry_validator: monitoring/validate_telemetry.py
+  telemetry_directory: results/telemetry
+  trial_results_directory: results/trials
+  environment_directory: results/environment
+  suite_log_directory: results/suite_logs
+  trial_runner: scripts/run_trial.sh
+  suite_runner: scripts/run_suite.sh
+  state_reset_script: scripts/reset_switch_state.sh
+  state_export_script: scripts/export_switch_state.sh
+  environment_script: scripts/collect_environment.sh
+  cleanup_script: scripts/cleanup_trial.sh
+  analysis_config: analysis/analysis_config.yaml
+  analysis_runner: analysis/run_analysis.py
+  trial_manifest_builder: analysis/build_trial_manifest.py
+  result_validator: analysis/validate_results.py
+  token_bucket_reference: analysis/token_bucket_reference.py
+  model_comparator: analysis/compare_predicted_observed.py
+  trial_summarizer: analysis/summarize_trials.py
+  baseline_analyzer: analysis/analyze_baselines.py
+  mixed_traffic_analyzer: analysis/analyze_mixed_traffic.py
+  figure_generator: analysis/generate_figures.py
+  processed_results_directory: results/processed
+  tables_directory: results/tables
+  figures_directory: results/figures
+  analysis_reports_directory: results/analysis_reports
+  phase8_config: tests/phase8_config.yaml
+  phase8_runner: tests/run_phase8_tests.sh
+  phase8_record_template: docs/PHASE8_TEST_RECORD.csv
+  phase8_output_directory: results/phase8
+switch:
+  name: s1
+  executable: simple_switch
+  cli_executable: simple_switch_CLI
+  thrift_port: 9090
+  device_id: 0
+  register_size: 1024
+  pcap_directory: results/runtime/pcaps
+  log_console: true
+network:
+  experiment_supernet: 10.0.0.0/8
+  disable_ipv6: true
+  disable_offloads:
+  - rx
+  - tx
+  - sg
+  - tso
+  - gso
+  - gro
+  static_neighbours: true
+  links:
+    shaped: false
+hosts:
+  h1:
+    role: salr_source
+    ip: 10.0.1.1
+    prefix_length: 24
+    mac: 08:00:00:00:01:11
+    switch_port: 1
+    interface: h1-eth0
+    register_index: 257
+  h2:
+    role: target_server
+    ip: 10.0.2.2
+    prefix_length: 24
+    mac: 08:00:00:00:02:22
+    switch_port: 2
+    interface: h2-eth0
+    register_index: 514
+  h3:
+    role: legitimate_source
+    ip: 10.0.3.3
+    prefix_length: 24
+    mac: 08:00:00:00:03:33
+    switch_port: 3
+    interface: h3-eth0
+    register_index: 771
+semantiguard:
+  budget_cap: 100000
+  salr_base_cost: 1000
+  ordinary_ipv4_cost: 50
+  ipv4_options_cost: 500
+  salr_ip_protocol: 253
+  maximum_potentially_admissible_r: 99
+  minimum_always_rejected_r: 100
+  source_index_expression: ipv4.srcAddr & 1023
+  timestamp_accounting:
+    runtime_register: MyIngress.t_last
+    semantic_name: last_accounted_packet_timestamp
+    update_policy: every_processed_packet
+    updated_on_admission: true
+    updated_on_rejection: true
+    reason: Prevents repeated refill credit after a rejected packet when the refilled
+      balance has already been stored.
+runtime:
+  mininet_cleanup_before_start: true
+  auto_load_forwarding_rules: true
+  open_mininet_cli: true
+p4_interface:
+  table: MyIngress.ipv4_lpm
+  forwarding_action: MyIngress.check_reflex_budget
+  action_parameter: bit<9> port
+  guarded_registers:
+    budget: MyIngress.b_curr
+    last_admitted_timestamp: MyIngress.t_last
+    refill_rate: MyIngress.r_rate
+    initialization_flag: MyIngress.initialized
+  per_source_counters:
+  - MyIngress.ipv4_packets
+  - MyIngress.salr_packets
+  - MyIngress.tcp_packets
+  - MyIngress.udp_packets
+  - MyIngress.icmp_packets
+  - MyIngress.admitted_packets
+  - MyIngress.dropped_packets
+  - MyIngress.standard_admitted_packets
+  - MyIngress.salr_admitted_packets
+  - MyIngress.salr_dropped_packets
+  - MyIngress.route_miss_packets
+  counter_index: same srcAddr & 1023 per-source index used by the token bucket
+traffic:
+  schema_version: 1
+  salr_source_host: h1
+  legitimate_source_host: h3
+  destination_host: h2
+  default_payload_bytes:
+    salr: 0
+    legitimate: 32
+  maximum_payload_bytes: 1400
+  generator_log_format: JSON
+  event_log_format: JSON Lines
+  verification_requirement: Generator submission counts must be checked against P4
+    counters and packet captures.
+monitoring:
+  schema_version: 1
+  output_layout: 'long format: one row per watched source per sampling cycle'
+  default_source_hosts:
+  - h1
+  requested_interval_seconds: 0.05
+  default_duration_seconds: 30.0
+  cli_timeout_seconds: 2.0
+  max_consecutive_failures: 20
+  clock_basis:
+    wallclock: UTC ISO-8601 for traceability
+    intervals: Python monotonic clock for elapsed and polling measurements
+  interpretation:
+    drop_observation: Counter increment observed by the external poller; not packet-internal
+      enforcement latency
+    budget_increase: Post-gap refill observed when a later packet triggers lazy refill
+    generator_counts: Must be reconciled with counters and PCAPs
+automation:
+  schema_version: 1
+  startup_timeout_seconds: 25
+  telemetry_interval_seconds: 0.05
+  default_warmup_seconds: 2.0
+  default_tail_seconds: 3.0
+  default_attack_delay_seconds: 5.0
+  pcap_interfaces:
+  - s1-eth1
+  - s1-eth2
+  - s1-eth3
+  required_trial_artifacts:
+  - trial_plan.json
+  - metadata.json
+  - telemetry.csv
+  - telemetry_summary.json
+  - telemetry_validation.json
+  - state/initial_state_raw.txt
+  - state/final_state_raw.txt
+  - environment/environment_summary.json
+  - COMPLETE
+  interpretation:
+    pcap: Independent ingress/egress packet evidence; reconcile with generator logs
+      and P4 counters.
+    iperf3: End-to-end virtual-network performance, not pure switch pipeline latency.
+    telemetry: Externally polled state; not packet-internal enforcement latency.
+analysis:
+  schema_version: 1
+  version: 2.0.0-phase6
+  raw_trial_policy: read-only
+  eligible_statuses:
+  - VALID
+  - VALID_WITH_WARNING
+  reference_models:
+  - canonical
+  - implemented_phase2
+  publication_rule: Only validated real Phase 9 trials may populate thesis or manuscript
+    results.
+documentation:
+  phase: 7
+  docs_directory: docs
+  primary_runbook: docs/EXPERIMENT_RUNBOOK.md
+  phase8_test_plan: docs/PHASE8_TEST_PLAN.md
+  result_interpretation: docs/RESULT_INTERPRETATION.md
+  expected_outputs: docs/EXPECTED_OUTPUTS.md
+integration_testing:
+  phase: 8
+  live_environment: VMware Ubuntu guest with P4 BMv2 and Mininet
+  mandatory_tests: 16
+  status_at_package_generation: NOT_RUN
+  phase9_gate: All 16 mandatory tests must be PASS and PHASE8_PASS must exist.
+  timestamp_test:
+    uses_ingress_pcap_timing: true
+    expected_model: canonical
+    historical_diagnostic_model: implemented_phase2
+    inconclusive_when_models_do_not_diverge: true

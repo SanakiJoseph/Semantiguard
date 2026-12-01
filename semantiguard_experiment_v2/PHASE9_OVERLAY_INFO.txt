@@ -1,0 +1,5 @@
+SemantiGuard Phase 9 Overlay
+
+Extract this overlay into the existing semantiguard_experiment_v2 directory.
+It adds Phase 9 code and documentation and updates VERSION/README/CHANGELOG.
+It does not contain or delete Phase 8 trial bundles.

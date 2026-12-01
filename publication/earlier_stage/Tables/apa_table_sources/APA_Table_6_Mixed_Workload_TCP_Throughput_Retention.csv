@@ -1,0 +1,14 @@
+Panel,R,Refill condition or contrast,n,Estimate,95% CI,Holm-adjusted p
+Condition,20,Near,10,69.02%,67.39 to 69.59,.012
+Condition,50,High,10,68.80%,68.10 to 69.39,.012
+Condition,50,Low,10,70.27%,68.87 to 70.66,.012
+Condition,50,Near,10,69.08%,68.67 to 69.95,.012
+Condition,50,Zero,10,70.35%,69.14 to 70.77,.012
+Condition,80,Near,10,68.84%,68.43 to 69.19,.012
+Secondary contrast,,R=50: high minus low,10,-0.99,-1.76 to -0.33,.023
+Secondary contrast,,R=50: high minus near,10,-0.50,-1.08 to 0.19,.246
+Secondary contrast,,R=50: high minus zero,10,-1.46,-1.58 to -0.82,.020
+Secondary contrast,,R=50: low minus near,10,0.56,0.24 to 1.10,.029
+Secondary contrast,,R=50: low minus zero,10,-0.05,-0.66 to 0.27,.555
+Secondary contrast,,R=50: near minus zero,10,-0.80,-1.11 to -0.45,.012
+Secondary contrast,,within-pair comparison of high|low|near|zero at R=50,10,17.88,,< .001

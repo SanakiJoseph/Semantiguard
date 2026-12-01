@@ -1,0 +1,71 @@
+schema_version: 1
+phase: 8
+version: 2.0.0-phase8
+
+output_directory: results/phase8
+record_template: docs/PHASE8_TEST_RECORD.csv
+record_output: results/phase8/PHASE8_TEST_RECORD.csv
+summary_output: results/phase8/phase8_summary.json
+
+compile:
+  guarded_json: build/main_guarded.json
+  vanilla_json: build/main_vanilla.json
+  guarded_log: results/phase8/logs/guarded_compile.log
+  vanilla_log: results/phase8/logs/vanilla_compile.log
+
+trials:
+  forwarding: PHASE8_FORWARDING
+  register_reset: PHASE8_REGISTER_RESET
+  tcp_counter: PHASE8_TCP_COUNTER
+  udp_counter: PHASE8_UDP_COUNTER
+  icmp_counter: PHASE8_ICMP_COUNTER
+  salr_counter: PHASE8_SALR_COUNTER
+  boundary_r099: PHASE8_R099
+  boundary_r100: PHASE8_R100
+  timestamp_accounting: PHASE8_TIMESTAMP_ACCOUNTING
+  vanilla: PHASE8_VANILLA_SALR
+  mixed: PHASE8_MIXED_GUARDED
+
+timestamp_accounting:
+  complexity: 80
+  refill_rate: 1
+  packet_count: 20
+  interval_seconds: 0.02
+  telemetry_interval_seconds: 0.02
+  minimum_distinct_timestamp_values: 3
+  budget_tolerance_microseconds: 1000
+  requirement: canonical_prediction_must_match_observed_and_differ_from_phase2_when_diagnostic_is_conclusive
+
+protocol_counter:
+  packet_count: 10
+  interval_seconds: 0.05
+
+mixed:
+  complexity: 50
+  refill_rate: 1
+  packet_count: 100
+  duration_seconds: 10
+  attack_delay_seconds: 2
+
+acceptance:
+  require_nonempty_pcaps: true
+  require_telemetry_valid: true
+  require_complete_marker: true
+  fail_on_telemetry_read_error: true
+  required_test_ids:
+    - PH8-001
+    - PH8-002
+    - PH8-003
+    - PH8-004
+    - PH8-005
+    - PH8-006
+    - PH8-007
+    - PH8-008
+    - PH8-009
+    - PH8-010
+    - PH8-011
+    - PH8-012
+    - PH8-013
+    - PH8-014
+    - PH8-015
+    - PH8-016

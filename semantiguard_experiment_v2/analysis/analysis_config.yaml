@@ -1,0 +1,49 @@
+schema_version: 1
+analysis_version: 2.0.0-phase6
+paths:
+  trials_directory: results/trials
+  processed_directory: results/processed
+  tables_directory: results/tables
+  figures_directory: results/figures
+  reports_directory: results/analysis_reports
+  manifest_csv: results/processed/trial_manifest.csv
+  validated_manifest_csv: results/processed/validated_trial_manifest.csv
+  packet_reference_csv: results/processed/reference_model_packet_results.csv
+  trial_reference_csv: results/processed/reference_model_trial_results.csv
+validation:
+  require_complete_marker: true
+  require_nonempty_pcaps_when_enabled: true
+  telemetry_minimum_success_rate: 1.0
+  maximum_generator_counter_difference_packets: 0
+  allow_missing_tshark_counts: true
+  accepted_statuses:
+    - VALID
+    - VALID_WITH_WARNING
+model:
+  budget_cap: 100000
+  salr_base_cost: 1000
+  ordinary_ipv4_cost: 50
+  ipv4_options_cost: 500
+  timestamp_ticks_per_second: 1000000
+  timestamp_unit_note: "Configurable BMv2/v1model timestamp conversion; verify against the installed target before Phase 9."
+  primary_semantics: canonical
+  diagnostic_semantics:
+    - implemented_phase2
+  canonical_timestamp_update: every_processed_packet
+  implemented_phase2_timestamp_update: admitted_packets_only
+statistics:
+  bootstrap_iterations: 2000
+  bootstrap_seed: 20260801
+  confidence_level: 0.95
+  minimum_repetitions_for_bootstrap: 5
+figures:
+  dpi: 300
+  formats:
+    - png
+    - pdf
+  use_validated_trials_only: true
+  title_prefix: "SemantiGuard"
+scientific_scope:
+  declared_cost: "The cost function is an experimental declared-cost model, not measured ALU occupancy."
+  telemetry: "Telemetry is externally polled BMv2 state, not packet-internal enforcement latency."
+  performance: "iperf3 and ping measure the end-to-end virtual path, not isolated switch pipeline latency."

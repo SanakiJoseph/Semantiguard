@@ -1,0 +1,8 @@
+Panel,Gap or contrast,n,Estimate,95% CI,Holm-adjusted p
+Gap condition,0.1 s,5,15.00%,15.00 to 25.00,
+Gap condition,0.5 s,5,16.00%,15.00 to 25.00,
+Gap condition,2.0 s,5,15.00%,15.00 to 23.00,
+Registered contrast,Ordered association with log10 gap,15,0.096,-0.425 to 0.609,.747
+Registered contrast,0.1s minus 0.5s,10,-1.000,-10.000 to 9.000,1.000
+Registered contrast,0.1s minus 2.0s,10,0.000,-8.000 to 10.000,1.000
+Registered contrast,0.5s minus 2.0s,10,1.000,-7.000 to 10.000,1.000

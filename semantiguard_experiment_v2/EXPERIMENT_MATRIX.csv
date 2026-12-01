@@ -1,0 +1,45 @@
+trial_group,trial_id,variant,traffic_type,R,refill_regime,packet_count_or_duration,repetitions,source,destination,purpose,status
+configuration,CFG_VALIDATE,not_applicable,none,not_applicable,not_applicable,not_applicable,1,not_applicable,not_applicable,Validate topology addresses ports MACs and indices,READY_PHASE2
+implementation,P4_GUARDED_COMPILE,guarded,none,not_applicable,not_applicable,not_applicable,1,not_applicable,not_applicable,Compile corrected guarded data plane and verify preserved Phase 1 interface,READY_FOR_VMWARE_COMPILE
+implementation,P4_VANILLA_COMPILE,vanilla,none,not_applicable,not_applicable,not_applicable,1,not_applicable,not_applicable,Compile forwarding-only comparator with identical table action parser and counters,READY_FOR_VMWARE_COMPILE
+baseline,TCP_BASELINE,guarded,tcp,not_applicable,ordinary-profile,20s,5,h3,h2,Benign throughput retransmission and false-drop control,PHASE8_HARNESS_READY_NOT_RUN
+baseline,UDP_BASELINE,guarded,udp,not_applicable,ordinary-profile,20s,5,h3,h2,Benign throughput jitter loss and false-drop control,PHASE8_HARNESS_READY_NOT_RUN
+baseline,ICMP_BASELINE,guarded,icmp,not_applicable,ordinary-profile,1000_packets,5,h3,h2,Benign reachability RTT and false-drop control,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R000,guarded,salr,0,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R010,guarded,salr,10,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R020,guarded,salr,20,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R030,guarded,salr,30,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R040,guarded,salr,40,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R050,guarded,salr,50,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R060,guarded,salr,60,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R070,guarded,salr,70,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R080,guarded,salr,80,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+cost_sweep,COST_R090,guarded,salr,90,zero,1_packet,3,h1,h2,Declared-cost linearity,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R095,guarded,salr,95,zero,1_packet,5,h1,h2,Near-boundary admission,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R096,guarded,salr,96,zero,1_packet,5,h1,h2,Near-boundary admission,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R097,guarded,salr,97,zero,1_packet,5,h1,h2,Near-boundary admission,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R098,guarded,salr,98,zero,1_packet,5,h1,h2,Near-boundary admission,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R099,guarded,salr,99,zero,1_packet,5,h1,h2,Maximum potentially admissible declared complexity,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R100,guarded,salr,100,zero,1_packet,5,h1,h2,Minimum always-rejected declared complexity,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R101,guarded,salr,101,zero,1_packet,5,h1,h2,Above-boundary rejection,PHASE8_HARNESS_READY_NOT_RUN
+threshold,THRESHOLD_R102,guarded,salr,102,zero,1_packet,5,h1,h2,Above-boundary rejection,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R020_LOW,guarded,salr,20,below_breakeven,500_packets,5,h1,h2,Refill-dominant versus depletion behaviour,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R020_NEAR,guarded,salr,20,near_breakeven,500_packets,5,h1,h2,Refill-dominant versus depletion behaviour,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R020_HIGH,guarded,salr,20,above_breakeven,500_packets,5,h1,h2,Refill-dominant versus depletion behaviour,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R050_LOW,guarded,salr,50,below_breakeven,500_packets,5,h1,h2,Moderate declared-cost interaction,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R080_LOW,guarded,salr,80,below_breakeven,500_packets,5,h1,h2,High admissible declared-cost interaction,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R099,guarded,salr,99,multiple,100_packets,5,h1,h2,Repeated traffic at admissible boundary,PHASE8_HARNESS_READY_NOT_RUN
+burst,BURST_R100,guarded,salr,100,multiple,100_packets,5,h1,h2,Refill cannot admit above-capacity cost,PHASE8_HARNESS_READY_NOT_RUN
+mixed,MIX_TCP_SALR_VANILLA,vanilla,tcp_plus_salr,50,selected,20s,5,h1_and_h3,h2,Unprotected legitimate-service reference,PHASE8_HARNESS_READY_NOT_RUN
+mixed,MIX_TCP_SALR_GUARDED,guarded,tcp_plus_salr,50,selected,20s,5,h1_and_h3,h2,Protected legitimate-service test,PHASE8_HARNESS_READY_NOT_RUN
+pulse,PULSE_R020,guarded,salr,20,selected,configured_pulses,5,h1,h2,Post-gap refill applied on next packet,PHASE8_HARNESS_READY_NOT_RUN
+pulse,PULSE_R050,guarded,salr,50,selected,configured_pulses,5,h1,h2,Post-gap refill applied on next packet,PHASE8_HARNESS_READY_NOT_RUN
+pulse,PULSE_R080,guarded,salr,80,selected,configured_pulses,5,h1,h2,Post-gap refill applied on next packet,PHASE8_HARNESS_READY_NOT_RUN
+monitoring,TELEMETRY_GUARDED_DRY_RUN,guarded,none,not_applicable,not_applicable,5 seconds,1,"h1,h3",not_applicable,"Validate guarded telemetry plan, source indices, runtime map, and output paths without BMv2",STATIC_VALIDATED_PHASE4
+monitoring,TELEMETRY_GUARDED_LIVE_PROBE,guarded,none,not_applicable,configured,5 samples,1,h1,not_applicable,Confirm all four guarded registers and eleven counters parse on the VMware BMv2 toolchain,PHASE8_HARNESS_READY_NOT_RUN
+monitoring,TELEMETRY_VANILLA_LIVE_PROBE,vanilla,none,not_applicable,not_applicable,5 samples,1,h1,not_applicable,Confirm the vanilla comparator exposes the same eleven counters with guarded columns empty,PHASE8_HARNESS_READY_NOT_RUN
+monitoring,TELEMETRY_MIXED_SOURCE_PROBE,guarded,mixed,20,configured,30 seconds,1,"h1,h3",h2,Measure achieved polling cadence while observing attack and legitimate source indices together,PHASE8_HARNESS_READY_NOT_RUN
+automation,PHASE5_SMOKE_SUITE,guarded,,99/100,,,1,"h1,h3",h2,Validate complete compile-start-reset-monitor-traffic-export-cleanup lifecycle,PHASE8_HARNESS_READY_NOT_RUN
+automation,PHASE5_STATE_RESET_EXPORT,guarded/vanilla,,not_applicable,,,1,"h1,h2,h3",not_applicable,Verify clean counter state and guarded register initialization before every trial,PHASE8_HARNESS_READY_NOT_RUN
+phase8_acceptance,PHASE8_TIMESTAMP_REJECTION,guarded,salr_rate_controlled,100,nonzero_calibration_probe,10 packets,minimum 3 after calibration,h1,h2,Verify that rejected packets preserve budget while advancing the accounting timestamp and do not reuse refill credit,PHASE8_HARNESS_READY_NOT_RUN
+phase8_acceptance,PHASE8_FULL_GATE,guarded_and_vanilla,integration_suite,"20,50,80,99,100",zero_and_calibration_probe,test-specific,acceptance reruns until conclusive,"h1,h3",h2,Authorize Phase 9 only after all 16 mandatory integration tests pass,PHASE8_HARNESS_READY_NOT_RUN

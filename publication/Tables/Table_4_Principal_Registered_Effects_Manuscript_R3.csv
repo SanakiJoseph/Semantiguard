@@ -1,0 +1,14 @@
+Outcome / contrast,Role,n,Unit,Effect,CI low,CI high,Holm p
+Benign TCP throughput: Guarded − Vanilla,Secondary,10,Mbps,-17.53968452079183,-17.65428403808557,-16.544326558235582,0.013671875
+Benign TCP retransmissions: Guarded − Vanilla,Secondary,10,count,58.0,45.0,164.0,1.0
+Admission boundary: R99 − R100,Primary,5,pp,100.0,100.0,100.0,0.0625
+Dynamic R20: High − Zero drop,Primary,10,pp,-99.92,-99.92,-99.92,0.017578125
+Dynamic R50: High − Zero drop,Primary,10,pp,-99.98,-99.98,-99.98,0.017578125
+Dynamic R80: High − Zero drop,Primary,10,pp,-99.98,-99.98,-99.97,0.017578125
+Mixed R20 Near: retention − 100%,Primary,10,pp,-30.980800371786387,-32.60667837311769,-30.39513276558211,0.01171875
+Mixed R50 High: retention − 100%,Primary,10,pp,-31.202617448169008,-31.85602349959654,-30.61484935346304,0.01171875
+Mixed R50 Low: retention − 100%,Primary,10,pp,-29.732534518417538,-31.13280703769125,-29.336105647700776,0.01171875
+Mixed R50 Near: retention − 100%,Primary,10,pp,-30.91741587057912,-31.330409197259257,-30.05075375685371,0.01171875
+Mixed R50 Zero: retention − 100%,Primary,10,pp,-29.65424118198372,-30.855201554676043,-29.23143180615679,0.01171875
+Mixed R80 Near: retention − 100%,Primary,10,pp,-31.160324563359254,-31.56645839869493,-30.8123023592414,0.01171875
+Pulse ordered-gap trend,Primary,15,Spearman ρ,0.0964901281354015,-0.425000531289847,0.6089996010367819,0.7467525324746752

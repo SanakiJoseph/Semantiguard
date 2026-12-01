@@ -1,0 +1,15 @@
+{
+  "artifact_manifest": {
+    "synthetic": {
+      "bytes": 1,
+      "sha256": "fixture"
+    }
+  },
+  "completed_utc": "2026-08-01T14:23:20.737995+00:00",
+  "repetition": 1,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "traffic": "mixed",
+  "trial_id": "MIX_TCP_SALR_VANILLA_REP1",
+  "variant": "vanilla"
+}

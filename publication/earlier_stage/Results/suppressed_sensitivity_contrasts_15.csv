@@ -1,0 +1,16 @@
+analysis_population,contrast_id,suite,role,n_units,suppression_reason
+SENSITIVITY_VALID_ONLY,DYNAMIC_R020_LOW_VS_ZERO,dynamic_refill,primary,0,Fewer than five complete repetition blocks
+SENSITIVITY_VALID_ONLY,DYNAMIC_R020_NEAR_VS_ZERO,dynamic_refill,primary,0,Fewer than five complete repetition blocks
+SENSITIVITY_VALID_ONLY,DYNAMIC_R050_LOW_VS_ZERO,dynamic_refill,primary,0,Fewer than five complete repetition blocks
+SENSITIVITY_VALID_ONLY,DYNAMIC_R050_NEAR_VS_ZERO,dynamic_refill,primary,0,Fewer than five complete repetition blocks
+SENSITIVITY_VALID_ONLY,DYNAMIC_R080_LOW_VS_ZERO,dynamic_refill,primary,0,Fewer than five complete repetition blocks
+SENSITIVITY_VALID_ONLY,DYNAMIC_R080_NEAR_VS_ZERO,dynamic_refill,primary,0,Fewer than five complete repetition blocks
+SENSITIVITY_VALID_ONLY,MIX_R050_LOW_VS_100PCT,mixed,primary,0,Not evaluated
+SENSITIVITY_VALID_ONLY,MIX_R080_NEAR_VS_100PCT,mixed,primary,0,Not evaluated
+SENSITIVITY_VALID_ONLY,MIXED_R050_HIGH_VS_LOW,mixed,secondary,0,Not evaluated
+SENSITIVITY_VALID_ONLY,MIXED_R050_LOW_VS_NEAR,mixed,secondary,0,Not evaluated
+SENSITIVITY_VALID_ONLY,MIXED_R050_LOW_VS_ZERO,mixed,secondary,0,Not evaluated
+SENSITIVITY_VALID_ONLY,PULSE_ORDERED_GAP_TREND,pulse_recovery,primary,0,At least one gap cell has fewer than five trials
+SENSITIVITY_VALID_ONLY,PULSE_GAP_0P1_VS_0P5,pulse_recovery,secondary,0,At least one gap group has fewer than five trials
+SENSITIVITY_VALID_ONLY,PULSE_GAP_0P1_VS_2P0,pulse_recovery,secondary,0,At least one gap group has fewer than five trials
+SENSITIVITY_VALID_ONLY,PULSE_GAP_0P5_VS_2P0,pulse_recovery,secondary,0,At least one gap group has fewer than five trials

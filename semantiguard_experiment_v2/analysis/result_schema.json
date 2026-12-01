@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "analysis_version": "2.0.0-phase6",
+  "validation_statuses": ["VALID", "VALID_WITH_WARNING", "INVALID", "INCOMPLETE"],
+  "manifest_primary_key": ["trial_id"],
+  "scientific_scope": {
+    "cost": "Declared processing-cost units; not measured ALU cycles.",
+    "timing": "External observation and end-to-end virtual-network timing.",
+    "comparison": "Only trials passing Phase 6 validation are eligible for publication summaries."
+  },
+  "manifest_fields": [
+    "trial_id", "trial_group", "trial_directory", "variant", "traffic_type", "salr_mode",
+    "repetition", "R", "declared_cost", "refill_rate", "duration_seconds",
+    "packet_count_requested", "packet_count_submitted", "completion_status",
+    "metadata_status", "telemetry_validation_valid", "telemetry_success_rate",
+    "effective_polling_rate_hz", "attack_initial_budget", "attack_minimum_budget",
+    "attack_final_budget", "attack_salr_packets", "attack_salr_admitted",
+    "attack_salr_dropped", "legitimate_initial_budget", "legitimate_minimum_budget",
+    "legitimate_final_budget", "legitimate_tcp_packets", "legitimate_admitted",
+    "legitimate_dropped", "iperf_receiver_bps", "iperf_retransmits", "iperf_jitter_ms",
+    "iperf_loss_percent", "ping_loss_percent", "ping_rtt_avg_ms", "validation_status"
+  ]
+}

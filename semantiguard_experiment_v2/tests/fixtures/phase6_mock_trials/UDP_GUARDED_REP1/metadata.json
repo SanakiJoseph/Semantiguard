@@ -1,0 +1,15 @@
+{
+  "artifact_manifest": {
+    "synthetic": {
+      "bytes": 1,
+      "sha256": "fixture"
+    }
+  },
+  "completed_utc": "2026-08-01T14:23:20.739274+00:00",
+  "repetition": 1,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "traffic": "udp_iperf",
+  "trial_id": "UDP_GUARDED_REP1",
+  "variant": "guarded"
+}

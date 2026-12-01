@@ -1,0 +1,15 @@
+{
+  "errors": 1,
+  "issues": [
+    {
+      "code": "SYNTHETIC_FAILURE",
+      "severity": "error"
+    }
+  ],
+  "rows": 2,
+  "schema_version": 1,
+  "source_groups": 1,
+  "telemetry_csv": "/mnt/data/phase6_build/semantiguard_experiment_v2/tests/fixtures/phase6_mock_trials/INVALID_TELEMETRY_REP1/telemetry.csv",
+  "valid": false,
+  "warnings": 0
+}

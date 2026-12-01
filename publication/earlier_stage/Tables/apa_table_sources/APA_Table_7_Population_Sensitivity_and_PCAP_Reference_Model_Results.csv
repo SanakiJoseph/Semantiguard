@@ -1,0 +1,10 @@
+Panel,Population or condition,n,Primary result,Comparison result,Additional status
+Population sensitivity,VALID-only,279,22 estimated; 15 suppressed,Direction stable: 22; Holm-status stable: 21,
+Population sensitivity,Generator-clean,379,37 estimated; 0 suppressed,Direction stable: 37; Holm-status stable: 37,
+Reference model,Overall,102,Canonical MAE = 0.519 pp,Historical MAE = 8.062 pp,PCAP/switch exact for all: No; all criteria passed: No
+Reference-model condition,Dynamic Refill; High,1,Canonical exact-count rate: 0.0%,Canonical MAE: 0.120 pp; historical MAE: 0.120 pp,Criterion pass rate: 0.0%
+Reference-model condition,Dynamic Refill; Low,30,Canonical exact-count rate: 66.7%,Canonical MAE: 0.049 pp; historical MAE: 11.905 pp,Criterion pass rate: 100.0%
+Reference-model condition,Dynamic Refill; Near,30,Canonical exact-count rate: 23.3%,Canonical MAE: 1.015 pp; historical MAE: 1.194 pp,Criterion pass rate: 70.0%
+Reference-model condition,Mixed; Low,10,Canonical exact-count rate: 90.0%,Canonical MAE: 0.013 pp; historical MAE: 16.163 pp,Criterion pass rate: 100.0%
+Reference-model condition,Mixed; Near,16,Canonical exact-count rate: 0.0%,Canonical MAE: 1.231 pp; historical MAE: 1.231 pp,Criterion pass rate: 81.2%
+Reference-model condition,Pulse Recovery; Near,15,Canonical exact-count rate: 53.3%,Canonical MAE: 0.073 pp; historical MAE: 16.527 pp,Criterion pass rate: 100.0%

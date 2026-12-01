@@ -1,0 +1,32 @@
+# Credentials and local environment
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+# Runtime outputs and large captures (fixtures already included are intentional)
+semantiguard_experiment_v2/build/
+semantiguard_experiment_v2/results/runtime/
+semantiguard_experiment_v2/results/phase9/trials/*
+semantiguard_experiment_v2/results/phase9/pilot/*
+semantiguard_experiment_v2/results/phase9/failed/*
+semantiguard_experiment_v2/results/phase9/campaign_logs/
+semantiguard_experiment_v2/results/trials/*
+!.gitkeep
+*.log
+*.pid
+# Local archives and editor files
+*.zip
+*.rar
+*.tar
+*.tar.gz
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+# Complete Registered-Contrast Results
+
+This file contains one traceable result statement for each of the 37 frozen Stage 3B1 registered contrasts.
+
+- BASELINE_FALSE_DROP_PING: guarded minus vanilla: ping yielded an estimated effect of 0.00 (95% CI [0.00, 0.00]; Holm-adjusted p = 1.000).
+- BASELINE_FALSE_DROP_TCP_IPERF: guarded minus vanilla: tcp_iperf yielded an estimated effect of 0.00 (95% CI [0.00, 0.00]; Holm-adjusted p = 1.000).
+- BASELINE_FALSE_DROP_UDP_IPERF: guarded minus vanilla: udp_iperf yielded an estimated effect of 0.00 (95% CI [0.00, 0.00]; Holm-adjusted p = 1.000).
+- BASELINE_PING_LOSS: guarded minus vanilla ping_loss_percent: ping yielded an estimated effect of 0.00 (95% CI [0.00, 0.00]; Holm-adjusted p = 1.000).
+- BASELINE_PING_RTT: guarded minus vanilla ping_rtt_avg_ms: ping yielded an estimated effect of 0.08 (95% CI [0.02, 0.13]; Holm-adjusted p = .141).
+- BASELINE_TCP_RETRANSMITS: guarded minus vanilla iperf_retransmits: tcp_iperf yielded an estimated effect of 58.00 (95% CI [45.00, 164.00]; Holm-adjusted p = 1.000).
+- BASELINE_TCP_THROUGHPUT: guarded minus vanilla iperf_receiver_mbps: tcp_iperf yielded an estimated effect of -17.54 (95% CI [-17.65, -16.54]; Holm-adjusted p = .014).
+- BASELINE_UDP_JITTER: guarded minus vanilla iperf_jitter_ms: udp_iperf yielded an estimated effect of -0.00 (95% CI [-0.07, 0.04]; Holm-adjusted p = 1.000).
+- BASELINE_UDP_LOSS: guarded minus vanilla iperf_loss_percent: udp_iperf yielded an estimated effect of 0.00 (95% CI [-0.01, 0.00]; Holm-adjusted p = 1.000).
+- BASELINE_UDP_THROUGHPUT: guarded minus vanilla iperf_receiver_mbps: udp_iperf yielded an estimated effect of 0.00 (95% CI [-0.00, 0.00]; Holm-adjusted p = 1.000).
+- DYNAMIC_R020_HIGH_VS_ZERO: R=20: high minus zero yielded an estimated effect of -99.92 (95% CI [-99.92, -99.92]; Holm-adjusted p = .018).
+- DYNAMIC_R020_LOW_VS_ZERO: R=20: low minus zero yielded an estimated effect of -49.53 (95% CI [-49.76, -49.41]; Holm-adjusted p = .018).
+- DYNAMIC_R020_NEAR_VS_ZERO: R=20: near minus zero yielded an estimated effect of -98.71 (95% CI [-99.02, -98.47]; Holm-adjusted p = .018).
+- DYNAMIC_R050_HIGH_VS_ZERO: R=50: high minus zero yielded an estimated effect of -99.98 (95% CI [-99.98, -99.98]; Holm-adjusted p = .018).
+- DYNAMIC_R050_LOW_VS_ZERO: R=50: low minus zero yielded an estimated effect of -50.07 (95% CI [-50.12, -49.98]; Holm-adjusted p = .018).
+- DYNAMIC_R050_NEAR_VS_ZERO: R=50: near minus zero yielded an estimated effect of -99.29 (95% CI [-99.56, -99.18]; Holm-adjusted p = .018).
+- DYNAMIC_R080_HIGH_VS_ZERO: R=80: high minus zero yielded an estimated effect of -99.98 (95% CI [-99.98, -99.97]; Holm-adjusted p = .018).
+- DYNAMIC_R080_LOW_VS_ZERO: R=80: low minus zero yielded an estimated effect of -47.45 (95% CI [-47.62, -47.37]; Holm-adjusted p = .018).
+- DYNAMIC_R080_NEAR_VS_ZERO: R=80: near minus zero yielded an estimated effect of -91.86 (95% CI [-92.66, -91.30]; Holm-adjusted p = .018).
+- MIX_R020_NEAR_VS_100PCT: R=20, near retention minus 100% yielded an estimated effect of -30.98 (95% CI [-32.61, -30.40]; Holm-adjusted p = .012).
+- MIX_R050_HIGH_VS_100PCT: R=50, high retention minus 100% yielded an estimated effect of -31.20 (95% CI [-31.86, -30.61]; Holm-adjusted p = .012).
+- MIX_R050_LOW_VS_100PCT: R=50, low retention minus 100% yielded an estimated effect of -29.73 (95% CI [-31.13, -29.34]; Holm-adjusted p = .012).
+- MIX_R050_NEAR_VS_100PCT: R=50, near retention minus 100% yielded an estimated effect of -30.92 (95% CI [-31.33, -30.05]; Holm-adjusted p = .012).
+- MIX_R050_ZERO_VS_100PCT: R=50, zero retention minus 100% yielded an estimated effect of -29.65 (95% CI [-30.86, -29.23]; Holm-adjusted p = .012).
+- MIX_R080_NEAR_VS_100PCT: R=80, near retention minus 100% yielded an estimated effect of -31.16 (95% CI [-31.57, -30.81]; Holm-adjusted p = .012).
+- MIXED_R050_HIGH_VS_LOW: R=50: high minus low yielded an estimated effect of -0.99 (95% CI [-1.76, -0.33]; Holm-adjusted p = .023).
+- MIXED_R050_HIGH_VS_NEAR: R=50: high minus near yielded an estimated effect of -0.50 (95% CI [-1.08, 0.19]; Holm-adjusted p = .246).
+- MIXED_R050_HIGH_VS_ZERO: R=50: high minus zero yielded an estimated effect of -1.46 (95% CI [-1.58, -0.82]; Holm-adjusted p = .020).
+- MIXED_R050_LOW_VS_NEAR: R=50: low minus near yielded an estimated effect of 0.56 (95% CI [0.24, 1.10]; Holm-adjusted p = .029).
+- MIXED_R050_LOW_VS_ZERO: R=50: low minus zero yielded an estimated effect of -0.05 (95% CI [-0.66, 0.27]; Holm-adjusted p = .555).
+- MIXED_R050_NEAR_VS_ZERO: R=50: near minus zero yielded an estimated effect of -0.80 (95% CI [-1.11, -0.45]; Holm-adjusted p = .012).
+- MIXED_R050_REGIME_OMNIBUS: within-pair comparison of high|low|near|zero at R=50 yielded an estimated effect of 17.88 (95% CI not estimated; Holm-adjusted p < .001).
+- PULSE_ORDERED_GAP_TREND: ordered association across 0.1, 0.5, and 2.0 second gaps yielded an estimated effect of 0.10 (95% CI [-0.43, 0.61]; Holm-adjusted p = .747).
+- PULSE_GAP_0P1_VS_0P5: gap 0.1s minus 0.5s yielded an estimated effect of -1.00 (95% CI [-10.00, 9.00]; Holm-adjusted p = 1.000).
+- PULSE_GAP_0P1_VS_2P0: gap 0.1s minus 2.0s yielded an estimated effect of 0.00 (95% CI [-8.00, 10.00]; Holm-adjusted p = 1.000).
+- PULSE_GAP_0P5_VS_2P0: gap 0.5s minus 2.0s yielded an estimated effect of 1.00 (95% CI [-7.00, 10.00]; Holm-adjusted p = 1.000).
+- THRESHOLD_R099_VS_R100: R=99 minus R=100 yielded an estimated effect of 100.00 (95% CI [100.00, 100.00]; Holm-adjusted p = .062).

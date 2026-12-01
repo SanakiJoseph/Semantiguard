@@ -1,0 +1,45 @@
+{
+  "budget_tolerance_microseconds": 1000,
+  "budget_tolerance_units": 1000,
+  "canonical": {
+    "admitted": 5,
+    "final_budget": 80157,
+    "rejected": 15
+  },
+  "canonical_comparison": {
+    "admission_error": 0,
+    "budget_within_tolerance": true,
+    "count_match": true,
+    "final_budget_absolute_error": 17,
+    "match": true,
+    "rejection_error": 0
+  },
+  "canonical_match": true,
+  "clock_domain_note": "PCAP timestamps and BMv2 ingress timestamps are observed in different software clock domains. Admission and rejection counts require exact agreement; final budget uses the configured microsecond-equivalent tolerance.",
+  "diagnostic_conclusive": true,
+  "implemented_phase2": {
+    "admitted": 7,
+    "final_budget": 39390,
+    "rejected": 13
+  },
+  "interpretation": "The canonical model must match observed admission and rejection counts exactly, remain within the configured PCAP-to-ingress budget tolerance, and remain distinguishable from the historical admitted-only timestamp model.",
+  "legacy_comparison": {
+    "admission_error": -2,
+    "budget_within_tolerance": false,
+    "count_match": false,
+    "final_budget_absolute_error": 40784,
+    "match": false,
+    "rejection_error": 2
+  },
+  "legacy_match": false,
+  "observed": {
+    "admitted": 5,
+    "final_budget": 80174,
+    "rejected": 15
+  },
+  "packets_from_pcap": 20,
+  "pass": true,
+  "schema_version": 2,
+  "timestamp_scale": "BMv2 microsecond ingress model; Linux interface-PCAP deltas converted to microseconds",
+  "trial_id": "PHASE8_TIMESTAMP_ACCOUNTING"
+}

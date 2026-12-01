@@ -1,0 +1,17 @@
+{
+  "configuration": {
+    "declared_cost_per_packet": 100000
+  },
+  "results": {
+    "generator_elapsed_seconds": 1.0,
+    "generator_submission_rate_pps": 1,
+    "packets_requested": 1,
+    "packets_submitted": 1
+  },
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "timing": {
+    "end_utc": "2026-08-01T12:00:01+00:00",
+    "start_utc": "2026-08-01T12:00:00+00:00"
+  }
+}

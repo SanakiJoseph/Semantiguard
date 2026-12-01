@@ -1,0 +1,11 @@
+Traffic,Outcome,Role,Pairs,Median difference,95% CI,Holm-adjusted p
+TCP,Legitimate drop percentage,Primary,10,0.00,0.00 to 0.00,1.000
+UDP,Legitimate drop percentage,Primary,10,0.00,0.00 to 0.00,1.000
+Ping,Legitimate drop percentage,Primary,10,0.00,0.00 to 0.00,1.000
+TCP,Receiver throughput,Secondary,10,-17.54,-17.65 to -16.54,.014
+TCP,Retransmissions,Secondary,10,58.00,45.00 to 164.00,1.000
+UDP,Receiver throughput,Secondary,10,0.00,-0.00 to 0.00,1.000
+UDP,Packet loss percentage,Secondary,10,0.00,-0.01 to 0.00,1.000
+UDP,Jitter,Secondary,10,-0.00,-0.07 to 0.04,1.000
+Ping,Average round-trip time,Secondary,10,0.08,0.02 to 0.13,.141
+Ping,Packet loss percentage,Secondary,10,0.00,0.00 to 0.00,1.000

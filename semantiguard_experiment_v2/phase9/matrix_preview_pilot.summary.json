@@ -1,0 +1,15 @@
+{
+  "calibration_source": "nominal_pilot",
+  "config_sha256": "ecc60fc8c8af0915c8f6e599d3016d5f9594efb6852792ec678ed3d26ac3b3bb",
+  "matrix": "phase9/matrix_preview_pilot.csv",
+  "matrix_sha256": "85ac7846f829929356eecd659a2207a3b2fd4c6b01a65c6e000231a37c919175",
+  "schema_version": 1,
+  "stage": "pilot",
+  "suite_counts": {
+    "baselines": 6,
+    "calibration": 9,
+    "mixed": 2,
+    "threshold": 2
+  },
+  "trials": 19
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these research artifacts, please cite this artifact release and the associated manuscript."
+title: "SemantiGuard: P4 Data-Plane Enforcement of Per-Source Declared-Cost Budgets at Programmable Edges — Research Artifacts"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Sanaki
+    given-names: Joseph
+    affiliation: University of Skills Training and Entrepreneurial Development
+  - family-names: Addo
+    given-names: Prince Clement
+    affiliation: University of Skills Training and Entrepreneurial Development
+keywords:
+  - P4
+  - software-defined networking
+  - programmable data planes
+  - declared-cost enforcement
+  - token-bucket policing
+  - reproducibility
+abstract: "Research artifacts for the 382-trial BMv2/Mininet evaluation of SemantiGuard, including implementation, trial-level data, frozen contrast outputs, and publication figures."

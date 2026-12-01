@@ -1,0 +1,147 @@
+schema_version: 1
+project_version: 2.0.0-phase3
+scientific_scope: >-
+  Traffic profiles for per-source-index token-bucket enforcement over a
+  packet-declared processing-cost class. Generator completion does not prove
+  switch admission, end-to-end receipt, ALU cycles, or packet residency.
+
+defaults:
+  config: config/experiment_config.yaml
+  salr_source_host: h1
+  legitimate_source_host: h3
+  destination_host: h2
+  output_root: results/traffic_logs
+  repetitions:
+    cost_sweep: 3
+    threshold: 5
+    dynamic: 5
+
+salr_profiles:
+  cost_sweep:
+    mode: standard
+    count: 1
+    interval_seconds: 0.0
+    refill_rate: 0
+    complexity_values: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+
+  threshold_sweep:
+    mode: standard
+    count: 1
+    interval_seconds: 0.0
+    refill_rate: 0
+    complexity_values: [95, 96, 97, 98, 99, 100, 101, 102]
+
+  extended_rejection_checks:
+    mode: standard
+    count: 1
+    interval_seconds: 0.0
+    refill_rate: 0
+    complexity_values: [120, 150, 200, 255]
+
+  burst_r20:
+    mode: burst
+    count: 500
+    complexity: 20
+    refill_regimes: [below_breakeven, near_breakeven, above_breakeven]
+
+  burst_r50:
+    mode: burst
+    count: 500
+    complexity: 50
+    refill_regimes: [below_breakeven, near_breakeven, above_breakeven]
+
+  burst_r80:
+    mode: burst
+    count: 500
+    complexity: 80
+    refill_regimes: [below_breakeven, near_breakeven, above_breakeven]
+
+  boundary_burst_r99:
+    mode: burst
+    count: 100
+    complexity: 99
+    refill_regimes: [zero, selected]
+
+  boundary_burst_r100:
+    mode: burst
+    count: 100
+    complexity: 100
+    refill_regimes: [zero, high]
+
+  pulse_r20:
+    mode: pulse
+    count: 500
+    complexity: 20
+    burst_size: 50
+    gap_seconds: [0.5, 3.0]
+
+  pulse_r50:
+    mode: pulse
+    count: 500
+    complexity: 50
+    burst_size: 50
+    gap_seconds: [0.5, 3.0]
+
+  pulse_r80:
+    mode: pulse
+    count: 500
+    complexity: 80
+    burst_size: 50
+    gap_seconds: [0.5, 3.0]
+
+controlled_benign_profiles:
+  icmp_counter_check:
+    generator: traffic/legitimate_traffic.py
+    protocol: icmp
+    count: 100
+    interval_seconds: 0.01
+    payload_bytes: 32
+
+  udp_counter_check:
+    generator: traffic/legitimate_traffic.py
+    protocol: udp
+    count: 100
+    interval_seconds: 0.01
+    payload_bytes: 64
+    source_port: 40000
+    destination_port: 5001
+
+  tcp_syn_counter_check:
+    generator: traffic/legitimate_traffic.py
+    protocol: tcp
+    count: 100
+    interval_seconds: 0.01
+    payload_bytes: 0
+    source_port: 40000
+    destination_port: 5001
+    tcp_flags: S
+    note: Raw SYN probes validate forwarding and counters; they are not a throughput benchmark.
+
+performance_profiles_for_phase5:
+  tcp_iperf3:
+    tool: iperf3
+    duration_seconds: 20
+    parallel_streams: 1
+    output_format: json
+
+  udp_iperf3:
+    tool: iperf3
+    duration_seconds: 20
+    offered_rates: [1M, 10M, 50M]
+    output_format: json
+
+  icmp_ping:
+    tool: ping
+    count: 1000
+    interval_seconds: 0.01
+
+mixed_profiles_for_phase5:
+  tcp_plus_salr:
+    legitimate_tool: iperf3
+    legitimate_source_host: h3
+    salr_source_host: h1
+    destination_host: h2
+    duration_seconds: 20
+    baseline_seconds_before_attack: 5
+    salr_complexity_values: [20, 50, 80, 99, 100]
+    switch_variants: [vanilla, guarded]

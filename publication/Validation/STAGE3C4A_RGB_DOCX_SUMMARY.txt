@@ -1,0 +1,18 @@
+STAGE 3C4A-FIG-RGB + DOCX
+STATUS: PASS
+
+Changes:
+- Reworked publication figures into a coherent true-color RGB system.
+- Preserved marker/line-style redundancy for grayscale legibility.
+- Renumbered the main figure set to 10 figures.
+- Moved benign TCP retransmissions and legitimate-drop plots to supplementary placement.
+- Retained pulse, reference-model, and rate-calibration views as supplementary figures.
+- Flattened the reference-model TIFF to strict RGB.
+- Updated the Results and Discussion working DOCX to the new standalone figure numbering and human-readable Table 4 labels.
+
+Scientific changes: NONE.
+Frozen R1 modified: NO.
+New inferential analysis: NO.
+Primary trials: 382.
+Registered contrasts: 37.
+Holm-significant contrasts: 21.

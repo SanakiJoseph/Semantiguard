@@ -1,0 +1,10 @@
+{
+  "errors": 0,
+  "issues": [],
+  "rows": 4,
+  "schema_version": 1,
+  "source_groups": 2,
+  "telemetry_csv": "/mnt/data/phase6_build/semantiguard_experiment_v2/tests/fixtures/phase6_mock_trials/MIX_TCP_SALR_VANILLA_REP1/telemetry.csv",
+  "valid": true,
+  "warnings": 0
+}

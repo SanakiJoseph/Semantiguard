@@ -1,0 +1,18 @@
+{
+  "baseline_controls_complete": true,
+  "phase8_gate": true,
+  "pilot_trials": 19,
+  "production_trials": 382,
+  "refill_formula_verified": true,
+  "schema_version": 1,
+  "separate_trial_roots": true,
+  "status": "PASS",
+  "suite_counts": {
+    "baselines": 60,
+    "cost_sweep": 57,
+    "dynamic_refill": 120,
+    "mixed": 90,
+    "pulse_recovery": 15,
+    "threshold": 40
+  }
+}

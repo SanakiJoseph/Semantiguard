@@ -1,0 +1,45 @@
+SemantiGuard Phase 9 Handoff
+============================
+
+Created UTC: 20260805T124807Z
+Original EC2 source: /home/ubuntu/SemantiGuard/semantiguard_experiment_v2
+Archive purpose: Phase 9 design review, pilot preparation, and manuscript continuation.
+
+Excluded:
+- .venv because virtual environments are machine-specific
+- Python cache files
+- volatile results/runtime files
+- PID files
+- raw Phase 8 PCAP files to reduce archive size
+
+Included:
+- P4 guarded and vanilla programs
+- configurations
+- topology and traffic generators
+- monitoring and telemetry code
+- trial and suite runners
+- analysis pipeline
+- Phase 8 tests and acceptance evidence
+- documentation and manuscript materials
+- build outputs
+- Git metadata when present
+
+Git commit:
+Git commit unavailable
+
+Git status at packaging:
+Git status unavailable
+
+Phase 8 summary:
+{
+  "generated_utc": "2026-08-05T11:48:17.394869+00:00",
+  "phase8_pass": true,
+  "phase9_authorized": true,
+  "record": "/home/ubuntu/SemantiGuard/semantiguard_experiment_v2/results/phase8/PHASE8_TEST_RECORD.csv",
+  "rule": "Phase 9 is authorized only when all 16 mandatory tests are PASS.",
+  "schema_version": 1,
+  "status_counts": {
+    "PASS": 16
+  },
+  "tests": 16
+}

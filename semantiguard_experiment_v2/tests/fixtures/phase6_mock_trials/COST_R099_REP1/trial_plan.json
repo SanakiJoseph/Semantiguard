@@ -1,0 +1,23 @@
+{
+  "attack_delay_seconds": 5.0,
+  "burst_size": 4,
+  "complexity": 99,
+  "count": 1,
+  "duration_seconds": 20.0,
+  "gap_seconds": 0.5,
+  "interval_seconds": 0.0,
+  "output_directory": "/mnt/data/phase6_build/semantiguard_experiment_v2/tests/fixtures/phase6_mock_trials/COST_R099_REP1",
+  "pcap_disabled": 0,
+  "rate_pps": null,
+  "refill_rate": 0,
+  "repetition": 1,
+  "salr_mode": "standard",
+  "tail_seconds": 3.0,
+  "telemetry_duration_seconds": 25.0,
+  "telemetry_interval_seconds": 0.05,
+  "traffic": "salr",
+  "trial_id": "COST_R099_REP1",
+  "udp_bandwidth": "10M",
+  "variant": "guarded",
+  "warmup_seconds": 2.0
+}

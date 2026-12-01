@@ -1,0 +1,16 @@
+Figure,Filename,Placement,Section,Priority
+Figure 1,Figure_1_SemantiGuard_Architecture_RGB.tif,Main,Section 4,Essential
+Figure 2,Figure_2_Declared_Cost_Across_R_RGB.tif,Main,6.2,Essential
+Figure 3,Figure_3_Full_Bucket_Budget_Transition_RGB.tif,Main,6.2,Essential
+Figure 4,Figure_4_R95_R102_Admission_Boundary_RGB.tif,Main,6.2,Essential
+Figure 5,Figure_5_Benign_TCP_Throughput_RGB.tif,Main,6.3,Essential
+Figure 6,Figure_6_Dynamic_Refill_R020_RGB.tif,Main,6.4,High
+Figure 7,Figure_7_Dynamic_Refill_R050_RGB.tif,Main,6.4,High
+Figure 8,Figure_8_Dynamic_Refill_R080_RGB.tif,Main,6.4,High
+Figure 9,Figure_9_Mixed_TCP_Retention_RGB.tif,Main,6.5,Essential
+Figure 10,Figure_10_Population_Sensitivity_RGB.tif,Main,6.6,High
+Figure S1,Figure_S1_Benign_TCP_Retransmissions_RGB.tif,Supplementary,6.3,Supportive
+Figure S2,Figure_S2_Benign_Legitimate_Drop_Effects_RGB.tif,Supplementary,6.3,Supportive
+Figure S3,Figure_S3_Pulse_Recovery_RGB.tif,Supplementary,6.6,Supportive
+Figure S4,Figure_S4_Reference_Model_RGB.tif,Supplementary,6.6,Supportive
+Figure S5,Figure_S5_Rate_Calibration_RGB.tif,Supplementary,5 / Threats,Supportive

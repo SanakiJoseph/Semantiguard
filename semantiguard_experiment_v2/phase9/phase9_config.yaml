@@ -1,0 +1,140 @@
+schema_version: 1
+phase9_version: 2.1.0-phase9
+project_version_required: 2.0.0-phase8
+scientific_scope: >-
+  Phase 9 evaluates per-source-index token-bucket enforcement over a
+  packet-declared processing-cost class in BMv2/Mininet. It does not measure
+  real ALU cycles, ASIC line-rate behaviour, or packet-internal latency.
+
+campaign:
+  pilot_id: PH9PILOT
+  production_id: PH9FINAL
+  randomization_seed: 20260805
+  paired_order: alternating
+  phase8_summary: results/phase8/phase8_summary.json
+  phase8_record: results/phase8/PHASE8_TEST_RECORD.csv
+  minimum_free_disk_gib_production: 20
+  preserve_failed_attempts: true
+
+paths:
+  pilot_trials: results/phase9/pilot
+  production_trials: results/phase9/trials
+  failed_trials: results/phase9/failed
+  calibration_directory: results/phase9/calibration
+  calibration_file: results/phase9/calibration/refill_overrides.yaml
+  design_directory: results/phase9/design
+  pilot_matrix: results/phase9/design/phase9_pilot_matrix.csv
+  production_matrix: results/phase9/design/phase9_production_matrix.csv
+  campaign_logs: results/phase9/campaign_logs
+  analysis_root: results/phase9/analysis
+
+fixed_parameters:
+  budget_cap: 100000
+  salr_base_cost: 1000
+  timestamp_ticks_per_second: 1000000
+  target_attack_rate_pps: 1000
+  telemetry_interval_seconds: 0.05
+  warmup_seconds: 2
+  tail_seconds: 3
+  performance_duration_seconds: 20
+  attack_delay_seconds: 5
+  udp_bandwidth: 10M
+  benign_guarded_refill_rate: 250
+  budget_clock_tolerance_microseconds: 1000
+
+refill_design:
+  formula: r_rate = declared_cost_per_packet * achieved_rate_pps / 1000000
+  factors:
+    zero: 0.0
+    low: 0.5
+    near: 1.0
+    high: 2.0
+  nominal_values_at_1000_pps:
+    20: {zero: 0, low: 10, near: 21, high: 42}
+    50: {zero: 0, low: 25, near: 51, high: 102}
+    80: {zero: 0, low: 40, near: 81, high: 162}
+  calibration:
+    repetitions: 3
+    packet_count: 2000
+    maximum_rate_error_percent: 15
+    maximum_cv_percent: 10
+    require_all_complexities: [20, 50, 80]
+
+repetitions:
+  cost_sweep: 3
+  threshold: 5
+  baselines: 10
+  dynamic_refill: 10
+  pulse_recovery: 5
+  mixed: 10
+
+complexity_values:
+  cost_sweep: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 98, 99, 100, 101, 120, 150, 200, 255]
+  threshold: [95, 96, 97, 98, 99, 100, 101, 102]
+  dynamic_refill: [20, 50, 80]
+  mixed_central: 50
+  mixed_edges: [20, 80]
+  pulse_recovery: 50
+
+trial_parameters:
+  cost_sweep:
+    count: 1
+    refill_rate: 0
+    salr_mode: standard
+    interval_seconds: 0
+  threshold:
+    count: 1
+    refill_rate: 0
+    salr_mode: standard
+    interval_seconds: 0
+  baselines:
+    ping_count: 1000
+    ping_interval_seconds: 0.01
+    tcp_duration_seconds: 20
+    udp_duration_seconds: 20
+  dynamic_refill:
+    count: 5000
+    salr_mode: rate-controlled
+    rate_pps: 1000
+    regimes: [zero, low, near, high]
+  pulse_recovery:
+    count: 1000
+    salr_mode: pulse
+    burst_size: 100
+    gap_seconds: [0.1, 0.5, 2.0]
+    refill_regime: near
+  mixed:
+    count: 10000
+    salr_mode: rate-controlled
+    rate_pps: 1000
+    duration_seconds: 20
+    attack_delay_seconds: 5
+    central_guarded_regimes: [zero, low, near, high]
+    edge_guarded_regimes: [near]
+    include_vanilla: true
+
+primary_outcomes:
+  - salr_rejection_proportion
+  - legitimate_tcp_throughput_retention_percent
+  - guarded_minus_vanilla_tcp_throughput_bps
+  - legitimate_false_drop_proportion
+secondary_outcomes:
+  - tcp_retransmissions
+  - udp_loss_percent
+  - udp_jitter_ms
+  - icmp_loss_percent
+  - icmp_rtt_avg_ms
+  - first_rejection_packet
+  - minimum_and_final_budget
+  - canonical_model_count_agreement
+  - pcap_ingress_egress_reconciliation
+
+publication_rules:
+  accepted_validation_statuses: [VALID, VALID_WITH_WARNING]
+  require_complete_marker: true
+  require_telemetry_success_rate: 1.0
+  require_nonempty_pcaps: true
+  require_generator_counter_reconciliation: true
+  pilot_excluded_from_publication: true
+  phase8_excluded_from_phase9_analysis: true
+  minimum_repetitions_for_confidence_intervals: 5

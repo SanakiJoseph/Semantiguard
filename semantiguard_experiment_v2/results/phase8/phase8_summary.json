@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-08-05T11:48:17.394869+00:00",
+  "phase8_pass": true,
+  "phase9_authorized": true,
+  "record": "/home/ubuntu/SemantiGuard/semantiguard_experiment_v2/results/phase8/PHASE8_TEST_RECORD.csv",
+  "rule": "Phase 9 is authorized only when all 16 mandatory tests are PASS.",
+  "schema_version": 1,
+  "status_counts": {
+    "PASS": 16
+  },
+  "tests": 16
+}

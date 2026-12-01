@@ -1,0 +1,21 @@
+{
+  "stage": "Stage 3C4A-FIG-RGB + DOCX",
+  "status": "PASS",
+  "input": "Stage3C4_Manuscript_Input_R2",
+  "frozen_R1_modified": false,
+  "new_inferential_analysis_performed": false,
+  "main_figures": 10,
+  "supplementary_figures": 5,
+  "total_tiffs": 15,
+  "all_tiffs_strict_RGB": true,
+  "all_tiffs_true_color_content": true,
+  "all_tiffs_600dpi_LZW": true,
+  "results_discussion_docx_updated": true,
+  "primary_trials": 382,
+  "registered_contrasts": 37,
+  "holm_significant_total": 21,
+  "page_budget_strategy": "Retransmissions and legitimate-drop figures moved to supplementary; pulse/reference-model/rate-calibration remain supplementary.",
+  "pulse_figure_rebuilt_from_exact_15_trial_source": true,
+  "mixed_figure_uses_frozen_summary_CIs": true,
+  "population_sensitivity_annotation_overlap_fixed": true
+}

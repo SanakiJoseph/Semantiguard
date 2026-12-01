@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "runtime_target": "BMv2 simple_switch using the v1model architecture",
+  "scientific_scope": "External observation of P4 registers and counters. Counter changes indicate observed outcomes, not packet-internal enforcement latency.",
+  "registers": [
+    {
+      "logical_name": "budget",
+      "runtime_name": "MyIngress.b_curr",
+      "guarded_only": true,
+      "required": true,
+      "width_bits": 32,
+      "meaning": "Current per-source-index token balance after the most recently processed packet."
+    },
+    {
+      "logical_name": "last_admitted_timestamp",
+      "runtime_name": "MyIngress.t_last",
+      "guarded_only": true,
+      "required": true,
+      "width_bits": 48,
+      "meaning": "Ingress timestamp of the most recently admitted packet at the source index."
+    },
+    {
+      "logical_name": "refill_rate",
+      "runtime_name": "MyIngress.r_rate",
+      "guarded_only": true,
+      "required": true,
+      "width_bits": 32,
+      "meaning": "Configured token refill rate for the source index."
+    },
+    {
+      "logical_name": "initialization_flag",
+      "runtime_name": "MyIngress.initialized",
+      "guarded_only": true,
+      "required": true,
+      "width_bits": 32,
+      "meaning": "Whether the source index has processed its first routed IPv4 packet."
+    }
+  ],
+  "counters": [
+    {
+      "logical_name": "ipv4_packets",
+      "runtime_name": "MyIngress.ipv4_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "All parsed IPv4 packets observed at the source index."
+    },
+    {
+      "logical_name": "salr_packets",
+      "runtime_name": "MyIngress.salr_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Protocol-253 packets observed at the source index."
+    },
+    {
+      "logical_name": "tcp_packets",
+      "runtime_name": "MyIngress.tcp_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Ordinary IPv4 packets with protocol 6 observed at the source index."
+    },
+    {
+      "logical_name": "udp_packets",
+      "runtime_name": "MyIngress.udp_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Ordinary IPv4 packets with protocol 17 observed at the source index."
+    },
+    {
+      "logical_name": "icmp_packets",
+      "runtime_name": "MyIngress.icmp_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Ordinary IPv4 packets with protocol 1 observed at the source index."
+    },
+    {
+      "logical_name": "admitted_packets",
+      "runtime_name": "MyIngress.admitted_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Routed IPv4 packets admitted by the selected P4 variant."
+    },
+    {
+      "logical_name": "dropped_packets",
+      "runtime_name": "MyIngress.dropped_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "IPv4 packets dropped by budget enforcement or route miss."
+    },
+    {
+      "logical_name": "standard_admitted_packets",
+      "runtime_name": "MyIngress.standard_admitted_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Admitted non-SALR IPv4 packets."
+    },
+    {
+      "logical_name": "salr_admitted_packets",
+      "runtime_name": "MyIngress.salr_admitted_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Admitted protocol-253 packets."
+    },
+    {
+      "logical_name": "salr_dropped_packets",
+      "runtime_name": "MyIngress.salr_dropped_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "Protocol-253 packets rejected by guarded budget enforcement."
+    },
+    {
+      "logical_name": "route_miss_packets",
+      "runtime_name": "MyIngress.route_miss_packets",
+      "guarded_only": false,
+      "required": true,
+      "counter_type": "packets",
+      "meaning": "IPv4 packets dropped because the forwarding table did not match."
+    }
+  ]
+}

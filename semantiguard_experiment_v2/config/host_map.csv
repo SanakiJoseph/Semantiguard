@@ -1,0 +1,4 @@
+host,role,ip,prefix_length,mac,switch,switch_port,host_interface,switch_interface,register_index,index_expression,notes
+h1,salr_source,10.0.1.1,24,08:00:00:00:01:11,s1,1,h1-eth0,s1-eth1,257,ipv4.srcAddr & 1023,Canonical protocol-253 source
+h2,target_server,10.0.2.2,24,08:00:00:00:02:22,s1,2,h2-eth0,s1-eth2,514,ipv4.srcAddr & 1023,Destination for legitimate and SALR traffic
+h3,legitimate_source,10.0.3.3,24,08:00:00:00:03:33,s1,3,h3-eth0,s1-eth3,771,ipv4.srcAddr & 1023,Separate source index for TCP UDP and ICMP controls

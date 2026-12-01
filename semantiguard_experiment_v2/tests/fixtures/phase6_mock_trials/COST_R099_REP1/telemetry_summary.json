@@ -1,0 +1,79 @@
+{
+  "failed_source_rows": 0,
+  "poll_interval_statistics_seconds": {
+    "count": 1,
+    "effective_polling_rate_hz": 20.0,
+    "maximum": 0.05,
+    "mean": 0.05,
+    "median": 0.05,
+    "minimum": 0.05,
+    "p95": 0.05
+  },
+  "requested_poll_interval_seconds": 0.05,
+  "sample_cycles_attempted": 2,
+  "schema_version": 1,
+  "scientific_scope": "Synthetic Phase 6 fixture; not empirical data.",
+  "source_row_success_rate": 1.0,
+  "source_rows_written": 2,
+  "sources": {
+    "h1": {
+      "counter_deltas": {
+        "admitted_packets": 1,
+        "dropped_packets": 0,
+        "icmp_packets": 0,
+        "ipv4_packets": 1,
+        "route_miss_packets": 0,
+        "salr_admitted_packets": 1,
+        "salr_dropped_packets": 0,
+        "salr_packets": 1,
+        "standard_admitted_packets": 0,
+        "tcp_packets": 0,
+        "udp_packets": 0
+      },
+      "counter_reset_detected": false,
+      "failed_rows": 0,
+      "final_budget": 0,
+      "final_counters": {
+        "admitted_packets": 1,
+        "dropped_packets": 0,
+        "icmp_packets": 0,
+        "ipv4_packets": 1,
+        "route_miss_packets": 0,
+        "salr_admitted_packets": 1,
+        "salr_dropped_packets": 0,
+        "salr_packets": 1,
+        "standard_admitted_packets": 0,
+        "tcp_packets": 0,
+        "udp_packets": 0
+      },
+      "first_budget_decrease_seconds": 0.05,
+      "first_drop_observation_seconds": null,
+      "first_post_gap_refill_seconds": null,
+      "initial_budget": 100000,
+      "initial_counters": {
+        "admitted_packets": 0,
+        "dropped_packets": 0,
+        "icmp_packets": 0,
+        "ipv4_packets": 0,
+        "route_miss_packets": 0,
+        "salr_admitted_packets": 0,
+        "salr_dropped_packets": 0,
+        "salr_packets": 0,
+        "standard_admitted_packets": 0,
+        "tcp_packets": 0,
+        "udp_packets": 0
+      },
+      "maximum_budget": 100000,
+      "minimum_budget": 0,
+      "register_index": 257,
+      "rows": 2,
+      "source_host": "h1",
+      "source_ip": "10.0.1.1",
+      "source_role": "salr_source",
+      "successful_rows": 2
+    }
+  },
+  "successful_source_rows": 2,
+  "trial_id": "COST_R099_REP1",
+  "variant": "guarded"
+}

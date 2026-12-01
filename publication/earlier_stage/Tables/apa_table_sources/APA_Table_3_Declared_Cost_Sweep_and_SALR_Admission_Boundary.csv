@@ -1,0 +1,11 @@
+Panel,Condition or contrast,n,Estimate,95% CI,Holm-adjusted p
+Cost sweep,R = 0-255,57,"Cost = 1,000 x (R + 1); exact for every trial",,
+Threshold conditions,R = 95,5,100.00%,100.00 to 100.00,
+Threshold conditions,R = 96,5,100.00%,100.00 to 100.00,
+Threshold conditions,R = 97,5,100.00%,100.00 to 100.00,
+Threshold conditions,R = 98,5,100.00%,100.00 to 100.00,
+Threshold conditions,R = 99,5,100.00%,100.00 to 100.00,
+Threshold conditions,R = 100,5,0.00%,0.00 to 0.00,
+Threshold conditions,R = 101,5,0.00%,0.00 to 0.00,
+Threshold conditions,R = 102,5,0.00%,0.00 to 0.00,
+Primary boundary contrast,R = 99 minus R = 100,5,100.00,100.00 to 100.00,.062
